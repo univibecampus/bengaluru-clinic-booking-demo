@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Portal | Direct WhatsApp Appointment System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .hero-pattern {
+      background-image: radial-gradient(rgba(13, 148, 136, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .wa-bg {
+      background-color: #e5ddd5;
+      background-image: radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow { animation: floatSlow 4s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 pb-20 sm:pb-0">
+
+  <!-- Top Portal Strip -->
+  <div class="bg-[#061526] text-white text-[11px] sm:text-xs py-2 px-4 text-center font-medium tracking-wide">
+    <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span>
+    Direct Clinic Appointment Portal • Zero Platform Commission • Instant WhatsApp Slot Slip
+  </div>
+
+  <!-- Lead Switcher Bar -->
+  <div class="bg-[#0c2138] text-white py-2 px-4 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-slate-300">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">LIVE PREVIEW</span>
+        <span class="hidden md:inline">Custom-built interactive demo for verified Bengaluru clinics</span>
+      </div>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+        <label for="clinicSwitcher" class="text-slate-400 hidden sm:inline">Switch Lead:</label>
+        <select id="clinicSwitcher" class="bg-[#153151] text-white border border-slate-600/80 rounded-lg px-2.5 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400 w-full sm:w-72"></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="clinicInitials" class="w-10 h-10 shrink-0 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-sm shadow-sm">
+          CL
+        </div>
+        <div class="min-w-0">
+          <div id="clinicNameHeader" class="font-bold text-sm sm:text-base text-slate-900 leading-tight truncate">Clinic Name</div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-500 truncate">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span id="clinicAreaHeader">Bengaluru</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+        <a href="#services" class="hover:text-teal-700 transition">Treatments</a>
+        <a href="#standards" class="hover:text-teal-700 transition">Standards</a>
+        <a href="#location" class="hover:text-teal-700 transition">Maps &amp; Location</a>
+        <a href="#faq" class="hover:text-teal-700 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="topCallBtn" href="#" class="hidden sm:inline-flex items-center gap-1.5 border border-slate-300 hover:border-teal-600 hover:text-teal-700 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+          📞 Call Desk
+        </a>
+        <a href="#book-slot" id="headerBookBtn" class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition">
+          Book Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-white hero-pattern border-b border-slate-200 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 pt-10 pb-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6 space-y-5">
+        <div id="heroBadge" class="inline-flex items-center gap-1.5 bg-teal-50 border border-teal-200/80 text-teal-800 text-xs font-bold px-3 py-1.5 rounded-full">
+          <span class="text-amber-500">★</span>
+          <span>Verified</span>
+          <span id="heroAreaTag">Bengaluru</span>
+          <span class="text-slate-300">•</span>
+          <span>Direct Clinic Desk</span>
+        </div>
+
+        <h1 id="heroHeadline" class="text-3xl sm:text-5xl font-extrabold text-[#061526] tracking-tight leading-[1.12]">
+          Gentle, Precision Care in Bengaluru.
+        </h1>
+
+        <p id="heroSubtext" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Skip waiting queues and third-party commissions. Choose your treatment, pick a convenient session, and send your confirmed slot slip straight to our clinic WhatsApp.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#book-slot" id="heroCtaBtn" class="bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition inline-flex items-center gap-2">
+            ⚡ Book Instant Slot
+          </a>
+          <a href="#location" class="bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-sm px-5 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+            📍 View Map
+          </a>
+        </div>
+
+        <!-- Mini Trust Metrics -->
+        <div class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-100">
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold text-[#061526]">0%</div>
+            <div class="text-[11px] text-slate-500 font-medium">Portal Commission</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold text-teal-700">1-Tap</div>
+            <div class="text-[11px] text-slate-500 font-medium">WhatsApp Slip</div>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold text-[#061526]">100%</div>
+            <div class="text-[11px] text-slate-500 font-medium">Direct Clinic Line</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Hero Visual Card -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900">
+          <img id="heroImg" src="" alt="Clinic Preview" class="w-full h-72 sm:h-[420px] object-cover opacity-95" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-5 sm:p-6">
+            <span id="heroImgBadge" class="self-start bg-teal-500 text-white text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md mb-2">
+              BENGALURU
+            </span>
+            <div id="heroImgCaption" class="text-white font-bold text-lg sm:text-xl leading-snug">
+              Modern, Sterilized Clinical Experience
+            </div>
+            <div class="text-slate-300 text-xs mt-1">Direct Desk: <strong id="heroDirectPhone" class="text-white">0000000000</strong></div>
+          </div>
+        </div>
+
+        <!-- Floating Live Notification Pill -->
+        <div class="hidden sm:flex float-slow absolute -bottom-5 -left-6 bg-white rounded-2xl shadow-xl border border-slate-200 px-4 py-3 items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+            💬
+          </div>
+          <div>
+            <div class="text-xs font-extrabold text-slate-900">WhatsApp Booking Active</div>
+            <div class="text-[11px] text-slate-500">Instant confirmation slip to desk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Strip -->
+  <section class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex items-start gap-3.5 shadow-2xs">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-teal-50 text-teal-700 font-extrabold flex items-center justify-center text-sm">1</div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-900">Select Treatment</h3>
+          <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Pick your exact concern from our menu to pre-fill the request.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex items-start gap-3.5 shadow-2xs">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-teal-50 text-teal-700 font-extrabold flex items-center justify-center text-sm">2</div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-900">Choose Date &amp; Slot</h3>
+          <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Day or evening session tailored around your schedule.</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex items-start gap-3.5 shadow-2xs">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-emerald-50 text-emerald-700 font-extrabold flex items-center justify-center text-sm">3</div>
+        <div>
+          <h3 class="font-bold text-sm text-slate-900">1-Tap WhatsApp Slip</h3>
+          <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Sent directly to the clinic desk phone—zero app download needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Booking Desk + Live WhatsApp Phone Preview -->
+  <section id="book-slot" class="max-w-6xl mx-auto px-4 pb-14">
+    <div class="grid lg:grid-cols-12 gap-7 items-start">
+
+      <!-- Booking Form (7 cols) -->
+      <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-6 flex-wrap">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">
+              DIRECT APPOINTMENT DESK
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#061526]">Book Instant Slot</h2>
+          </div>
+          <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-3 py-1 rounded-full">
+            Pay at Clinic
+          </span>
+        </div>
+
+        <form id="bookingForm" class="space-y-5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Patient Full Name *
+            </label>
+            <input type="text" id="patientName" required value="Ananya Verma" placeholder="e.g., Arjun Nair"
+              class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Mobile Number *
+              </label>
+              <input type="tel" id="patientPhone" required value="9876543210" placeholder="10-digit number"
+                class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                Preferred Date *
+              </label>
+              <input type="date" id="bookingDate" required
+                class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500 transition" />
+            </div>
+          </div>
+
+          <div>
+            <label id="serviceSelectLabel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              Treatment / Concern
+            </label>
+            <select id="bookingService"
+              class="w-full border border-slate-300 rounded-xl px-4 py-3 text-sm text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition"></select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Preferred Session
+            </label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-slot="Day Slot (10:00 AM - 3:00 PM)"
+                class="slot-btn border-2 border-teal-600 bg-teal-50/70 text-slate-900 rounded-xl py-3 px-4 text-center transition cursor-pointer">
+                <div class="text-xs sm:text-sm font-bold">Day Slot</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">10:00 AM - 3:00 PM</div>
+              </button>
+              <button type="button" data-slot="Evening Slot (4:30 PM - 8:30 PM)"
+                class="slot-btn border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 rounded-xl py-3 px-4 text-center transition cursor-pointer">
+                <div class="text-xs sm:text-sm font-bold">Evening Slot</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">4:30 PM - 8:30 PM</div>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-[#109d58] hover:bg-[#0c8248] active:scale-[0.99] text-white font-bold py-4 rounded-xl text-sm sm:text-base transition cursor-pointer shadow-md shadow-emerald-600/20">
+            Send Appointment Slip on WhatsApp →
+          </button>
+
+          <p class="text-center text-xs text-slate-500">
+            Routes directly to <strong id="formWaPhone" class="text-slate-700">0000000000</strong>. Zero platform cut.
+          </p>
+        </form>
+      </div>
+
+      <!-- Live WhatsApp Phone Mockup (5 cols) -->
+      <div class="lg:col-span-5 sticky top-24">
+        <div class="bg-[#061526] rounded-[2rem] p-3 shadow-2xl border border-slate-800 max-w-sm mx-auto">
+          <!-- Phone Top Notch -->
+          <div class="w-24 h-4 bg-slate-900 rounded-full mx-auto mb-2"></div>
+
+          <div class="rounded-[1.5rem] overflow-hidden border border-slate-700/60">
+            <!-- WhatsApp Header -->
+            <div class="bg-[#075e54] text-white px-4 py-3 flex items-center gap-3">
+              <div id="waAvatar" class="w-9 h-9 rounded-full bg-teal-400 text-[#061526] font-extrabold text-xs flex items-center justify-center shrink-0">
+                CL
+              </div>
+              <div class="min-w-0">
+                <div id="waClinicName" class="font-bold text-sm truncate">Clinic Desk</div>
+                <div class="text-[10px] text-emerald-200">Online • Official Booking Slip</div>
+              </div>
+            </div>
+
+            <!-- WhatsApp Chat Body -->
+            <div class="wa-bg p-4 min-h-[260px] flex flex-col justify-end space-y-2">
+              <div class="text-[10px] bg-white/90 text-slate-600 self-center px-2.5 py-0.5 rounded-md shadow-2xs font-medium mb-1">
+                TODAY • LIVE PREVIEW
+              </div>
+              <div class="bg-[#dcf8c6] text-slate-900 rounded-2xl rounded-tr-sm p-3.5 shadow-sm text-xs leading-relaxed whitespace-pre-wrap font-medium" id="liveWaBubble">
+              </div>
+              <div class="text-[10px] text-slate-500 text-right pr-1">Just now ✓✓</div>
+            </div>
+          </div>
+
+          <div class="text-center text-[11px] text-slate-400 mt-3 pb-1">
+            Exactly what your reception desk receives
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Treatments Section -->
+  <section id="services" class="bg-white py-14 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <div id="servicesCategoryTag" class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1.5">
+            CLINIC SERVICES
+          </div>
+          <h2 id="servicesSectionTitle" class="text-3xl sm:text-4xl font-extrabold text-[#061526]">
+            Complete Treatments
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 max-w-sm">
+          Tap any treatment card to automatically pre-select it inside the WhatsApp booking desk above.
+        </p>
+      </div>
+
+      <div id="serviceCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Dark Standards Showcase -->
+  <section id="standards" class="bg-[#061526] text-white py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 mb-2">
+            CLINIC STANDARDS
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+            Modern Equipment &amp;<br />Patient Comfort
+          </h2>
+        </div>
+        <p id="standardsDesc" class="text-slate-300 text-xs sm:text-sm max-w-md leading-relaxed">
+          Equipped with strict hygiene protocols and modern clinical diagnostics for safe, comfortable care.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl overflow-hidden bg-[#0c2138] border border-slate-800/80 flex flex-col">
+          <img id="stdImg1" src="" alt="Clinical Hygiene" class="w-full h-52 object-cover" />
+          <div class="p-5">
+            <h3 id="stdTitle1" class="font-bold text-base text-white">Clinical Hygiene</h3>
+            <p id="stdSub1" class="text-xs text-slate-300 mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-[#0c2138] border border-slate-800/80 flex flex-col">
+          <img id="stdImg2" src="" alt="Precision Diagnostics" class="w-full h-52 object-cover" />
+          <div class="p-5">
+            <h3 id="stdTitle2" class="font-bold text-base text-white">Precision Diagnostics</h3>
+            <p id="stdSub2" class="text-xs text-slate-300 mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-[#0c2138] border border-slate-800/80 flex flex-col">
+          <img id="stdImg3" src="" alt="Transparent Care" class="w-full h-52 object-cover" />
+          <div class="p-5">
+            <h3 id="stdTitle3" class="font-bold text-base text-white">Transparent Care</h3>
+            <p id="stdSub3" class="text-xs text-slate-300 mt-1.5 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit Clinic + Live Google Maps -->
+  <section id="location" class="bg-slate-50 py-14">
+    <div class="max-w-6xl mx-auto px-4 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1.5">
+            VISIT CLINIC
+          </div>
+          <h2 id="visitAreaHeading" class="text-3xl font-extrabold text-[#061526]">
+            Bengaluru
+          </h2>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4 shadow-2xs">
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Clinic Address</div>
+            <p id="visitAddressText" class="text-xs sm:text-sm text-slate-800 font-medium mt-1 leading-relaxed"></p>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Direct Phone / WhatsApp</div>
+            <p id="visitPhoneText" class="text-lg font-extrabold text-teal-700 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a id="openMapsBtn" href="#" target="_blank" rel="noopener noreferrer"
+            class="bg-[#061526] hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition inline-flex items-center gap-1.5">
+            Open in Google Maps ↗
+          </a>
+          <a id="visitCallBtn" href="#"
+            class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-900 text-xs sm:text-sm font-bold px-5 py-3 rounded-xl transition">
+            📞 Call Clinic
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl overflow-hidden border border-slate-300 shadow-md bg-white h-80 sm:h-96">
+          <iframe
+            id="googleMapEmbed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick FAQ Accordion -->
+  <section id="faq" class="bg-white py-12 border-t border-slate-200">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700 mb-1">FAQ</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#061526]">Quick Patient Questions</h2>
+      </div>
+      <div class="space-y-3">
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl p-4 group">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            Do I need to pay anything online to book a slot?
+            <span class="text-teal-700 font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">No. Your booking slip is sent directly to the clinic WhatsApp with zero online payment or commission. You pay directly at the clinic after your visit.</p>
+        </details>
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl p-4 group">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            How quickly is my appointment confirmed?
+            <span class="text-teal-700 font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Since your message goes directly to the clinic desk WhatsApp, the reception team confirms your slot during working hours.</p>
+        </details>
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl p-4 group">
+          <summary class="font-bold text-sm text-slate-900 cursor-pointer flex justify-between items-center">
+            Can I reschedule my preferred session later?
+            <span class="text-teal-700 font-extrabold">+</span>
+          </summary>
+          <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">Yes—simply reply on the same WhatsApp chat or call the direct clinic desk number to shift your slot.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#061526] text-slate-300 py-7 text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <span>© 2026 <strong id="footerClinicName" class="text-white">Clinic</strong>. All rights reserved.</span>
+      <span>Interactive Booking Preview by Prashant • Custom Domain (.in / .com) Ready</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="sm:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2.5 flex gap-2.5 z-40 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+    <a id="mobileCallBtn" href="#" class="flex-1 text-center border border-slate-300 text-slate-900 font-bold text-xs py-3 rounded-xl">
+      📞 Call Desk
+    </a>
+    <a href="#book-slot" class="flex-1 text-center bg-[#109d58] text-white font-bold text-xs py-3 rounded-xl shadow-sm">
+      💬 Book Slot
+    </a>
+  </div>
+
+  <script>
+    const clinics = {
+      // --- HSR Layout (11 Verified Leads: c=1 to c=11) ---
+      "1":  { name: "Dr Bhat Skin Clinic", area: "HSR Layout", phone: "07349495034", type: "skin", address: "2nd Floor, 141, Outer Ring Rd, next to HSR Fly Over, above Aadhar centre, Teacher's Colony, Jakkasandra, 1st Block Koramangala, HSR Layout 5th Sector, Bengaluru, Karnataka 560102" },
+      "2":  { name: "5 Elements - Skin, Hair, Laser, Cosmetology Clinic", area: "HSR Layout", phone: "07337716622", type: "skin", address: "617, 1st Main Rd, Muneswara Nagar, Sector 6, HSR Layout, Bengaluru, Karnataka 560102" },
+      "3":  { name: "Sri Lakshmi Skin Clinic & Dental Concepts", area: "HSR Layout", phone: "08105471887", type: "skin", address: "29th Main Road, #272, 8th Cross Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "4":  { name: "Dermaclair Clinic", area: "HSR Layout", phone: "09972391760", type: "skin", address: "244, 16th main, 22nd Cross Rd, Sector 3, HSR Layout, Bengaluru, Karnataka 560102" },
+      "5":  { name: "HSR Skin Hair & Cosmetology Clinic", area: "HSR Layout", phone: "09845545555", type: "skin", address: "22, B 1185, 27th Main Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "6":  { name: "Dr Fiona Sequeira - Dermatologist", area: "HSR Layout", phone: "08049744048", type: "skin", address: "Golden Corner, Ground floor, # 1185, 11th cross, 22nd Main Rd, near Bank of Baroda, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "7":  { name: "Reborn Healthcare", area: "HSR Layout", phone: "09980609935", type: "skin", address: "1289, Namish, 17th Cross, 5th Main Rd, 7th Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "8":  { name: "Noble Clinic", area: "HSR Layout", phone: "09008624202", type: "skin", address: "27th Main Rd, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "9":  { name: "Praapthi Allergy and Asthma Centre", area: "HSR Layout", phone: "08904750743", type: "skin", address: "681, 22nd Cross, 22nd Main Rd, 2nd Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+      "10": { name: "IHA Aesthetics and Wellness Center", area: "HSR Layout", phone: "07892107716", type: "skin", address: "2nd floor, 18th cross, 27th Main Rd, above cafe 27, Sector 2, HSR Layout, Bengaluru, Karnataka 560102" },
+      "11": { name: "COSMOX AESTHETICS", area: "HSR Layout", phone: "08095720808", type: "skin", address: "637, 22nd A Main Rd, near HSR Water Tank, 2nd Sector, Parangi Palaya, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102" },
+
+      // --- Indiranagar / Jayanagar / Kasavanahalli Skin (6 Leads: c=12 to c=17) ---
+      "12": { name: "Dr. Sunitta's Skin Story", area: "Indiranagar", phone: "08073503482", type: "skin", address: "White lotus lifescapes, 4016, 1st Main Rd, next to Vidyasagar Preschool, HAL 2nd Stage, Indiranagar, Domlur, Bengaluru, Karnataka 560071" },
+      "13": { name: "Dr. Sujaya Hegde's Dermatology Clinic", area: "Indiranagar", phone: "09844239076", type: "skin", address: "No.395, Between Metro Rail Pillars 78-79, Chinmaya Mission Hospital Road, Indira Nagar II Stage, Domlur Village, Indiranagar, Bengaluru, Karnataka 560038" },
+      "14": { name: "Skin Codes", area: "HAL 3rd Stage", phone: "09845858599", type: "skin", address: "Ground Floor, 448, 2nd Cross, 9th Main Road, HAL 3rd Stage, Bengaluru, Karnataka 560075" },
+      "15": { name: "Think Skin Clinic", area: "Kasavanahalli", phone: "09901354408", type: "skin", address: "51, Nirmala Complex, Hosa Rd, beside BRS school, Kasavanahalli, Eastwood Twp, Bengaluru, Karnataka 560035" },
+      "16": { name: "SkinLine Clinic, Dr Mamatha P Singuru", area: "Jeevan Bima Nagar", phone: "09035357921", type: "skin", address: "P-45, First Floor, Sector X, P-43, 6th Main Rd, LIC Colony, HAL 3rd Stage, Sector 11, Jeevan Bima Nagar, Bengaluru, Karnataka 560075" },
+      "17": { name: "Spectrum Skin Care", area: "Jayanagar", phone: "09108549690", type: "skin", address: "202, 2nd, Spectrum skin care, Suraj Plaza, 8th F Main Rd, Jayanagar 3rd Block East, Jayanagar, Bengaluru, Karnataka 560011" },
+
+      // --- Whitefield Dental (27 Verified Leads: c=18 to c=44) ---
+      "18": { name: "White Cross Dental", area: "Whitefield", phone: "09515301603", type: "dental", address: "Shop:20, First Floor, Arya Hub, Whitefield, Bengaluru, Karnataka 560066" },
+      "19": { name: "Dr. Batra Dental Care", area: "Whitefield", phone: "09035708131", type: "dental", address: "Hagadur Main Rd, Hagadur, Immadihalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "20": { name: "Reflection Dental Clinic", area: "Whitefield", phone: "08073409565", type: "dental", address: "1st floor, Reflection Facethetics, 101, 6, Varthur Main Rd, opposite Palm Meadows, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "21": { name: "Whitefield Dental Clinic", area: "Whitefield", phone: "09591768216", type: "dental", address: "Immadihalli Main Rd, Nagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "22": { name: "KIDZ SMILE DENTAL CARE", area: "Whitefield", phone: "09035777698", type: "dental", address: "3rd floor, No: 578/444, MCC Tower, Main Road, Patel Narayanswamy Layout, Siddapura, Whitefield, Bengaluru, Karnataka 560066" },
+      "23": { name: "Family Dental Care", area: "Whitefield", phone: "07760117013", type: "dental", address: "416, 3rd Cross Rd, Brooke Bond First Cross, Third Cross, Whitefield, Bengaluru, Karnataka 560066" },
+      "24": { name: "Maruthi Dental Clinic", area: "Whitefield", phone: "09448703632", type: "dental", address: "AP Nilaya, Immadihalli Main Rd, Vinayaka Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "25": { name: "Janatha Dental Clinic", area: "Whitefield", phone: "09916730519", type: "dental", address: "3, Immadihalli Main Rd, Vinayaka Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "26": { name: "NAM DENTAL CARE", area: "Whitefield", phone: "08089509880", type: "dental", address: "near Ganesh Temple, next to kidzee preschool, Vijayanagara, Whitefield, Bengaluru, Karnataka 560066" },
+      "27": { name: "Vissy Face and Dental Superspeciality Clinic", area: "Whitefield", phone: "06363046946", type: "dental", address: "infront of mayuga bakery, 69, AB Vajapayee Rd, Maithri Layout, Kadugodi, Bengaluru, Karnataka 560066" },
+      "28": { name: "Dr. Amitha's Atharv Dental Clinic", area: "Whitefield", phone: "07022916706", type: "dental", address: "284, Whitefield Main Rd, opposite Loyal City Hypermarket, Dodsworth Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "29": { name: "White Pearls Dental", area: "Whitefield", phone: "09492637001", type: "dental", address: "1st floor, Anjanappa Building, Varthur Main Rd, opp. Jagriti Apt Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "30": { name: "Sadguru Sai Dental Clinic", area: "Whitefield", phone: "09972248763", type: "dental", address: "First floor, 615, Mayura bakery road, Immadihalli Main Rd, above Navratan jewellers, Vinayaka Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "31": { name: "Avnee's Dental Clinic", area: "Whitefield", phone: "07204160995", type: "dental", address: "Immadihalli Main Rd, Nagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "32": { name: "Amogha Dental Studio", area: "Whitefield", phone: "09886218758", type: "dental", address: "No 28, Prasanth Layout, Prasanth Extension, behind south indian bank kadugodi, Whitefield, Bengaluru, Karnataka 560066" },
+      "33": { name: "Sweet Tooth Dental Clinic", area: "Whitefield", phone: "09987258069", type: "dental", address: "Shop No.3, Buildwell Homes, Borewell Rd, Nallurhalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "34": { name: "SAI DENTAL CARE CENTRE", area: "Whitefield", phone: "09900317292", type: "dental", address: "Shop No. 1, 1st Floor, Snj Complex, next to Loyal City Hyper Markt, Whitefield, Bengaluru, Karnataka 560066" },
+      "35": { name: "True Smile Orthodontist Dental Clinic", area: "Whitefield", phone: "08548839194", type: "dental", address: "No. 10/2, Varthur Main Rd, above Just Bake, Kumarapalli, Thubarahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "36": { name: "RK Dental Clinic", area: "Whitefield", phone: "09035918327", type: "dental", address: "opp. Palm meadows, Ramagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "37": { name: "Sri Sathya Sai Dental Care Centre", area: "Whitefield", phone: "09035309793", type: "dental", address: "17 vijayalakshmi colony opposite to central bank of india, Kadugodi, Brindavan Layout, Belatur Colony, Bengaluru, Karnataka 560067" },
+      "38": { name: "Dr. Shukla's Dental Clinic", area: "Whitefield", phone: "09087887872", type: "dental", address: "1st Floor, Shop No-3 Aishwarya Complex, Nagondnahalli Main Road, near Shivakuntamma Temple, Vijayanagara, Whitefield, Bengaluru, Karnataka 560066" },
+      "39": { name: "Amrik Smile and Dental Clinic", area: "Whitefield", phone: "09182036895", type: "dental", address: "3rd floor, Amrik Hospital, 209, Swami Vivekananda Road, Prasanth Layout, Prasanth Extension, Whitefield, Bengaluru, Karnataka 560066" },
+      "40": { name: "Adam's Dental Clinic", area: "Whitefield", phone: "09972396283", type: "dental", address: "Priya Rakshu Nilaya, 66, 7th Cross Rd, Dodsworth Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "41": { name: "Sparkle Dental Clinic", area: "Whitefield", phone: "09148097947", type: "dental", address: "67, Borewell Rd, Dodsworth Layout, Whitefield, Bengaluru, Karnataka 560066" },
+      "42": { name: "Blossom Dental Clinic", area: "Whitefield", phone: "07892560272", type: "dental", address: "365, Nagondanahalli Channasandra Main Road Nagondanahalli, Whitefield, Bengaluru, Karnataka 560066" },
+      "43": { name: "Multispeciality Shankar Dental Clinic", area: "Whitefield", phone: "09900103090", type: "dental", address: "Circle, above Mayura Bakery, 3G Homes Crimson Layout, Channasandra, Bengaluru, Karnataka 560067" },
+      "44": { name: "Apoorva Dental Clinic", area: "Whitefield", phone: "09448622550", type: "dental", address: "366, Borewell Rd, opp. Whitefield Post Office, Palm Meadows, Whitefield, Bengaluru, Karnataka 560066" }
+    };
+
+    const themes = {
+      dental: {
+        headline: (area) => `Gentle, Precision Dental Care in ${area}.`,
+        subtext: (name) => `Welcome to ${name} — offering comprehensive family & general dentistry with direct WhatsApp slot booking and zero middleman fees.`,
+        heroImg: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80",
+        heroCaption: "Comfortable, Pain-Free Chairside Experience",
+        selectLabel: "TREATMENT / DENTAL NEED",
+        standardsDesc: "Equipped with strict sterilization protocols and modern dental diagnostics for safe family care.",
+        std1Img: "https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80",
+        std1Title: "Clinical Hygiene",
+        std1Sub: "Strict sterilization and clean operatory setup for every patient visit.",
+        std2Img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80",
+        std2Title: "Precision Diagnostics",
+        std2Sub: "Modern dental tools for accurate, minimally invasive treatments.",
+        std3Img: "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80",
+        std3Title: "Transparent Care",
+        std3Sub: "Clear treatment plans and honest advice without rushed appointments.",
+        categoryTag: "DENTAL SERVICES",
+        sectionTitle: "Complete Dental Treatments",
+        services: [
+          { title: "Painless Root Canal (RCT)", desc: "Gentle endodontic therapy to relieve pain and save natural teeth.", cta: "Book RCT Slot →", img: "https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80" },
+          { title: "Implants, Crowns & Aligners", desc: "Durable ceramic crowns, clear aligners, and permanent dental implants.", cta: "Enquire Now →", img: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80" },
+          { title: "Dental Checkup & Scaling", desc: "Thorough oral examination, ultrasonic cleaning, and preventive polish.", cta: "Book Checkup →", img: "https://images.unsplash.com/photo-1588776813677-77aaf562719f?auto=format&fit=crop&w=800&q=80" },
+          { title: "Teeth Whitening & Smile Care", desc: "Safe in-clinic brightening and cosmetic smile enhancement.", cta: "Book Session →", img: "https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=800&q=80" },
+          { title: "Braces & Orthodontics", desc: "Alignment correction for teens and adults with tailored care plans.", cta: "Book Consult →", img: "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=80" },
+          { title: "Pediatric & Family Dentistry", desc: "Calm, kid-friendly dental care for young smiles and parents.", cta: "Book Visit →", img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" }
+        ]
+      },
+      skin: {
+        headline: (area) => `Advanced Skin, Hair & Aesthetic Care in ${area}.`,
+        subtext: (name) => `Welcome to ${name} — offering clinical dermatology, laser & aesthetic care with direct WhatsApp slot booking and zero middleman fees.`,
+        heroImg: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=80",
+        heroCaption: "Calm, Modern Clinical & Aesthetic Suite",
+        selectLabel: "TREATMENT / SKIN OR HAIR CONCERN",
+        standardsDesc: "Equipped with medical-grade dermatology protocols, sterile rooms, and tailored skin & hair plans.",
+        std1Img: "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=900&q=80",
+        std1Title: "Clinical Hygiene & Safety",
+        std1Sub: "Strict medical sanitation and safe procedure rooms for every visit.",
+        std2Img: "https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=900&q=80",
+        std2Title: "Targeted Skin & Hair Analysis",
+        std2Sub: "Personalized protocols for acne, pigmentation, and hair restoration.",
+        std3Img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+        std3Title: "Transparent Care",
+        std3Sub: "Clear session plans and honest guidance without rushed appointments.",
+        categoryTag: "SKIN & AESTHETIC SERVICES",
+        sectionTitle: "Complete Skin & Hair Treatments",
+        services: [
+          { title: "Acne & Scar Treatment", desc: "Targeted dermatology care for active acne, marks, and uneven texture.", cta: "Book Consult →", img: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=800&q=80" },
+          { title: "Hair Fall & Restoration", desc: "Structured scalp care and restoration options for thinning & hair fall.", cta: "Enquire Now →", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" },
+          { title: "Laser Hair Reduction", desc: "Smooth, long-term hair reduction sessions tailored to Indian skin tones.", cta: "Book Session →", img: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" },
+          { title: "Pigmentation & Glow Peels", desc: "Brightening clinical peels and treatments for tan, melasma & dullness.", cta: "Book Glow Care →", img: "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" },
+          { title: "Dermatology Consultation", desc: "One-on-one skin, allergy, or rash evaluation with clear prescriptions.", cta: "Book Visit →", img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" },
+          { title: "Anti-Aging & Skin Rejuvenation", desc: "Hydration and rejuvenation treatments for healthy, youthful skin.", cta: "Book Consult →", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const id = clinics[params.get("c")] ? params.get("c") : "1";
+    const clinic = clinics[id];
+    const theme = themes[clinic.type] || themes.dental;
+
+    const switcher = document.getElementById("clinicSwitcher");
+    Object.keys(clinics).forEach(key => {
+      const opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = `#${key} — ${clinics[key].name} (${clinics[key].area})`;
+      if (key === id) opt.selected = true;
+      switcher.appendChild(opt);
+    });
+    switcher.addEventListener("change", (e) => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("c", e.target.value);
+      window.location.href = url.toString();
+    });
+
+    const initials = clinic.name.replace(/[^a-zA-Z\s]/g, "").trim().split(/\s+/).slice(0, 2).map(w => w[0].toUpperCase()).join("") || "CL";
+
+    document.title = `${clinic.name} | Direct WhatsApp Booking Preview`;
+    document.getElementById("clinicInitials").textContent = initials;
+    document.getElementById("waAvatar").textContent = initials;
+    document.getElementById("waClinicName").textContent = clinic.name;
+    document.getElementById("clinicNameHeader").textContent = clinic.name;
+    document.getElementById("clinicAreaHeader").textContent = `${clinic.area}, Bengaluru`;
+    document.getElementById("topCallBtn").href = `tel:${clinic.phone}`;
+    document.getElementById("mobileCallBtn").href = `tel:${clinic.phone}`;
+    document.getElementById("heroAreaTag").textContent = clinic.area;
+    document.getElementById("heroHeadline").textContent = theme.headline(clinic.area);
+    document.getElementById("heroSubtext").textContent = theme.subtext(clinic.name);
+    document.getElementById("heroImg").src = theme.heroImg;
+    document.getElementById("heroImgBadge").textContent = clinic.area.toUpperCase();
+    document.getElementById("heroImgCaption").textContent = theme.heroCaption;
+    document.getElementById("heroDirectPhone").textContent = clinic.phone;
+
+    document.getElementById("serviceSelectLabel").textContent = theme.selectLabel;
+    document.getElementById("formWaPhone").textContent = clinic.phone;
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    document.getElementById("bookingDate").value = tomorrow;
+
+    const serviceSelect = document.getElementById("bookingService");
+    theme.services.forEach(srv => {
+      const opt = document.createElement("option");
+      opt.value = srv.title;
+      opt.textContent = srv.title;
+      serviceSelect.appendChild(opt);
+    });
+
+    let selectedSlot = "Day Slot (10:00 AM - 3:00 PM)";
+
+    function buildSlipMessage() {
+      const pName = document.getElementById("patientName").value.trim() || "Patient Name";
+      const pPhone = document.getElementById("patientPhone").value.trim() || "9876543210";
+      const bDate = document.getElementById("bookingDate").value || tomorrow;
+      const bService = serviceSelect.value;
+
+      return `*Appointment Slip — ${clinic.name}*\n` +
+             `📍 Area: ${clinic.area}, Bengaluru\n` +
+             `👤 Patient: ${pName}\n` +
+             `📞 Mobile: ${pPhone}\n` +
+             `🩺 Treatment: ${bService}\n` +
+             `📅 Date: ${bDate}\n` +
+             `🕒 Session: ${selectedSlot}\n\n` +
+             `Please confirm availability.`;
+    }
+
+    function updateLiveBubble() {
+      document.getElementById("liveWaBubble").textContent = buildSlipMessage();
+    }
+
+    document.querySelectorAll(".slot-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedSlot = btn.getAttribute("data-slot");
+        document.querySelectorAll(".slot-btn").forEach(b => {
+          b.className = "slot-btn border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 rounded-xl py-3 px-4 text-center transition cursor-pointer";
+        });
+        btn.className = "slot-btn border-2 border-teal-600 bg-teal-50/70 text-slate-900 rounded-xl py-3 px-4 text-center transition cursor-pointer";
+        updateLiveBubble();
+      });
+    });
+
+    ["patientName", "patientPhone", "bookingDate", "bookingService"].forEach(elId => {
+      document.getElementById(elId).addEventListener("input", updateLiveBubble);
+      document.getElementById(elId).addEventListener("change", updateLiveBubble);
+    });
+    updateLiveBubble();
+
+    document.getElementById("standardsDesc").textContent = theme.standardsDesc;
+    document.getElementById("stdImg1").src = theme.std1Img;
+    document.getElementById("stdTitle1").textContent = theme.std1Title;
+    document.getElementById("stdSub1").textContent = theme.std1Sub;
+    document.getElementById("stdImg2").src = theme.std2Img;
+    document.getElementById("stdTitle2").textContent = theme.std2Title;
+    document.getElementById("stdSub2").textContent = theme.std2Sub;
+    document.getElementById("stdImg3").src = theme.std3Img;
+    document.getElementById("stdTitle3").textContent = theme.std3Title;
+    document.getElementById("stdSub3").textContent = theme.std3Sub;
+
+    document.getElementById("servicesCategoryTag").textContent = theme.categoryTag;
+    document.getElementById("servicesSectionTitle").textContent = theme.sectionTitle;
+    const gridEl = document.getElementById("serviceCardsGrid");
+    theme.services.forEach(srv => {
+      const card = document.createElement("div");
+      card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg hover:-translate-y-0.5 transition duration-200 flex flex-col justify-between";
+      card.innerHTML = `
+        <div>
+          <img src="${srv.img}" alt="${srv.title}" class="w-full h-44 object-cover" />
+          <div class="p-5">
+            <h3 class="font-bold text-base text-slate-900">${srv.title}</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${srv.desc}</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5">
+          <button type="button" class="text-xs font-bold text-teal-700 hover:underline cursor-pointer">
+            ${srv.cta}
+          </button>
+        </div>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        serviceSelect.value = srv.title;
+        updateLiveBubble();
+        document.getElementById("book-slot").scrollIntoView({ behavior: "smooth" });
+      });
+      gridEl.appendChild(card);
+    });
+
+    document.getElementById("visitAreaHeading").textContent = `${clinic.area}, Bengaluru`;
+    document.getElementById("visitAddressText").textContent = clinic.address;
+    document.getElementById("visitPhoneText").textContent = clinic.phone;
+    document.getElementById("visitCallBtn").href = `tel:${clinic.phone}`;
+    document.getElementById("footerClinicName").textContent = clinic.name;
+
+    const mapQuery = encodeURIComponent(`${clinic.name}, ${clinic.address}`);
+    document.getElementById("openMapsBtn").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+    document.getElementById("googleMapEmbed").src = `https://maps.google.com/maps?q=${mapQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const waNum = "91" + clinic.phone.replace(/^0+/, "");
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(buildSlipMessage())}`, "_blank");
+    });
+  </script>
+</body>
+</html>
